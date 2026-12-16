@@ -9,7 +9,7 @@ The owner authorized deployment on October 24, 2026. Target public origin: https
 - Existing Prisma workspace: Personal workspace (wksp_d92jyphfrn32hycz9voueezd).
 - One Prisma project: Digital Horizon Systems (proj_p0nq6s36wcod40owpw3xaso1), default region ap-southeast-1.
 - Production database: dhs-production (db_aic0uqga8auwqpri609xtlgc), on the Prisma main production environment.
-- Preview database: dhs-preview (db_iqm0hazncpndvk9ridbpw3xm), on the Prisma master preview environment. These Prisma environment names are separate from Vercel/Git deployment selection: the repository master branch deploys production on Vercel. Vercel environment variables explicitly select the correct database.
+- Preview database: dhs-preview (db_iqm0hazncpndvk9ridbpw3xm), on the Prisma master preview environment. These Prisma environment names are separate from Vercel/Git deployment selection: the repository `main` branch (renamed from `master` on December 16, 2026) deploys production on Vercel. Vercel environment variables explicitly select the correct database.
 - Local .env points only to preview. Existing non-database settings and its auth secret were preserved. Production and preview auth secrets are independent. Secrets, .vercel linkage, local credentials and verification reports are ignored by Git.
 
 The Prisma plugin created/verified the workspace project and issued the approved Vercel credentials. Its database creation tool lacks a project selector and would create extra projects, so the official Prisma 8.0.0-rc.15 CLI was used only to create databases within the selected project. The application's Prisma ORM, generated client, adapter and migrations remain version 7.10.1.

@@ -44,7 +44,7 @@ The local PostgreSQL instance was created solely for verification, bound to 127.
 
 The optimized assets were verified before removing `.local/asset-originals`, freeing 143,200,132 bytes (136.57 MiB). The original paths are absent from `public`. Historical source hashes and byte counts remain in the manifest as provenance. Re-encoding now requires an explicit external source archive; the optimizer does not recreate an ignored local archive. Existing Git history still contains earlier blobs and has not been rewritten.
 
-`docs` was renamed to `development-plans`; README links and asset tooling use the new directory. [AGENTS.md](../AGENTS.md) records project conventions, completed work, evidence, limitations and the requirement to keep that record updated.
+`docs` was renamed to `development-plans`; README links and asset tooling use the new directory. [project-memory.md](project-memory.md) (relocated from root `AGENTS.md`) records project conventions, completed work, evidence, limitations and the requirement to keep that record updated.
 
 ## Browser baseline from the initial modernization
 

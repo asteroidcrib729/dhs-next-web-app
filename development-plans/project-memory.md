@@ -1,11 +1,11 @@
 # Project memory and working instructions
 
-Last updated: October 24, 2026 (Asia/Karachi).
+Last updated: December 16, 2026 (Asia/Karachi).
 
 ## Required working practices
 
 - Read this file before changing the project. It is the ongoing project memory requested by the owner.
-- Update this file after each meaningful task with the final decisions, changed paths, verification performed, limitations, and next authorized work. Preserve the Next.js-managed block below. Keep previous decisions accurate when replacing them; label historical facts clearly.
+- Update this file after each meaningful task with the final decisions, changed paths, verification performed, limitations, and next authorized work. Keep previous decisions accurate when replacing them; label historical facts clearly. (`AGENTS.md` was relocated here from the public root on December 16, 2026 and is Git-ignored so `next dev` updates stay local.)
 - All maintained source/configuration must be formatted. Run `npm run format` before finishing and `npm run check` plus relevant checks before reporting success. Format Markdown and workflow changes too. Do not hand-edit generated Prisma files, npm lockfiles, or encoded media.
 - Use Node.js 24.21.0 (`.nvmrc`) and npm 11.19.1. On Windows, use `npm.cmd` when PowerShell blocks `npm.ps1`.
 - Keep `.env`, credentials, tokens, local tools, and verification data out of Git. Never put secret values or contact submissions in this file or development plans. Never prefix secrets with `NEXT_PUBLIC_`.
@@ -240,12 +240,11 @@ Last updated: October 24, 2026 (Asia/Karachi).
 - Both cloud databases have zero drift. Preview db:check and studio:check passed with notification variables forced empty; their temporary data was cleaned. Production received only schema reads and the specifically approved contact test/cleanup, never the disposable lifecycle checks. Production/preview source checkpoint 25aaa7f is READY in sin1 and passed all hosted workflows: Code quality 40109361805, Security 40109361828 and CodeQL 40109361792. Alert #1 remains fixed. Fresh full and production npm audits both report zero vulnerabilities, superseding the historical development-advisory count without claiming a dependency change.
 - Added development-plans/implementation-closeout.md with tested boundaries, operating limits and private evidence paths; marked the October 22 verification document historical and corrected stale README analytics/audit status. Private reports, credentials and email contents stay ignored. Local development must remain stopped for manual owner startup. Final npm run format, npm run check (39 tests plus lint/types/schema/assets), npm run build and diff checks passed. A full 30-commit Gitleaks scan found no leaks and GitHub reports zero open CodeQL alerts. Licensing-commit delivery is verified after this source record; no new feature work is part of closeout.
 
-<!-- BEGIN:nextjs-agent-rules -->
+## Repository audit remediation, CI security fix, dependency updates, and default branch migration (December 16, 2026)
 
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+- Diagnosed recurring `Security` workflow failures (`npm run security:audit` / `npm audit --omit=dev --audit-level=high`, including runs `49397040082` and `49220073659`): `cross-spawn@7.0.6` (critical), `effect@3.20.0` via `@prisma/config@7.10.1` inside `prisma@7.10.1` (high, `GHSA-7589-6fvf-x4pw`, audited under `--omit=dev` because `@prisma/client` declares `prisma` as an optional peer dependency / `devOptional`), `next@16.4.2` (moderate advisories), and `semver@7.8.5` (moderate).
+- Upgraded all dependencies to their latest compatible stable releases: `@chakra-ui/react@3.38.0`, `@radix-ui/react-checkbox@1.4.4`, `@radix-ui/react-label@2.1.20`, `@radix-ui/react-select@2.4.4`, `@radix-ui/react-slot@1.5.3`, `@radix-ui/react-tabs@1.2.4`, `@react-email/render@2.3.2`, `better-auth@1.7.30`, `dotenv@18.0.10`, `lucide-react@1.93.0`, `motion@15.0.3`, `next@16.5.2`, `resend@6.46.0`, `sharp@0.35.6`, `tailwind-merge@3.7.3`, `@tailwindcss/postcss@4.3.5`, `@types/node@24.19.5`, `@types/react@19.3.4`, `eslint-config-next@16.5.2`, `prettier@3.10.3`, `rimraf@6.1.5`, `tailwindcss@4.3.5`, `tsx@4.23.16`, and `tw-animate-css@1.5.0`. Kept `prisma`/`@prisma/client`/`@prisma/adapter-pg` at `7.10.1` (`8.0.0-rc.43` is prerelease), `typescript` at `6.0.3` (`<6.1.0` peer constraint), and `eslint` at `9.39.5` (peer constraint).
+- Added a targeted `overrides` entry (`"@prisma/config": { "effect": "3.22.6" }`) in `package.json` and ran `npm audit fix` so both `npm run security:audit` and full `npm audit` report 0 vulnerabilities.
+- Updated SHA-pinned GitHub Actions across `.github/workflows/code-quality.yml`, `.github/workflows/codeql.yml`, and `.github/workflows/security.yml` (`actions/setup-node` `v7.2.0` and `github/codeql-action` `v4` at commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`).
+- Overhauled `README.md` (~5.1 KB) to lead with the live demo URL (`https://digitalhorizonsystems.vercel.app`), `main` CI badges, Home and Editorial Studio screenshots (`development-plans/screenshots/home-hero.png`, `development-plans/screenshots/editorial-studio.png`), and a Mermaid data-flow diagram; extracted detailed runbooks into `development-plans/operations.md`; relocated `AGENTS.md` to `development-plans/project-memory.md` and ignored `AGENTS.md` in `.gitignore` and `.prettierignore`.
+- Standardized the repository default branch from `master` to `main`, closed superseded Dependabot PRs (`#2`, `#8`, `#9`, `#11`, `#13`), and verified hosted GitHub Actions and Vercel production deployment on `main`. (`portfolio-next-web-app` is a separate repository outside this workspace.)

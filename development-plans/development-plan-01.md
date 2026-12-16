@@ -18,7 +18,7 @@ I am preparing the existing marketing website for continued development. The act
 - [x] Add Linux and Windows quality/build CI and a PostgreSQL integration job.
 - [x] Add production dependency vulnerability gating, full audit reports, Gitleaks, and CodeQL.
 - [x] Configure weekly Dependabot updates with related packages grouped together.
-- [x] Establish `AGENTS.md` as the ongoing project record and contributor instructions.
+- [x] Establish [project-memory.md](project-memory.md) (relocated from root `AGENTS.md`) as the ongoing project record and contributor instructions.
 - [x] Run the workflows on GitHub after commit/push: Code quality, Security and CodeQL all passed for the modernization commit; see [hosted verification](verification.md#hosted-github-actions-verification).
 - [ ] Configure repository rules/required checks and GitHub security features in the GitHub UI if needed.
 - [ ] Provision a persistent PostgreSQL database and set real development credentials.
@@ -59,4 +59,4 @@ GitHub must have Actions enabled. CodeQL advanced code scanning must be supporte
 
 ## Ongoing work
 
-Update [AGENTS.md](../AGENTS.md) after every meaningful project task with decisions, relevant paths, verification evidence, limitations, and the next authorized work. Never record credentials or tokens there. Keep evidence current and distinguish local verification from hosted CI/deployment results.
+Update [project-memory.md](project-memory.md) after every meaningful project task with decisions, relevant paths, verification evidence, limitations, and the next authorized work. Never record credentials or tokens there. Keep evidence current and distinguish local verification from hosted CI/deployment results.

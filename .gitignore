@@ -47,3 +47,6 @@ next-env.d.ts
 /src/generated/prisma
 
 .vscode
+
+# Next.js auto-generated agent file (project memory lives in development-plans/project-memory.md)
+AGENTS.md
