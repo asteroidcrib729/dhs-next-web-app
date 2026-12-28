@@ -73,7 +73,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.3",
     "prettier": "3.10.3",
-    "prisma": "7.10.1",
+    "prisma": "8.0.1",
     "rimraf": "6.1.5",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.16",
