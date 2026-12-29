@@ -75,7 +75,7 @@ See [editorial-studio.md](editorial-studio.md) and [publication-dates-and-ci.md]
   - `public/`, `src/generated/`, `.next/`, `.local/`, `package-lock.json`, and `AGENTS.md` are excluded via `.prettierignore`.
 - **Checks & CI:** `npm run check` runs formatting checks, ESLint (`--max-warnings 0`), unit tests (`tests/*.test.ts`), `next typegen && tsc --noEmit`, `prisma validate`, and `assets:check`. GitHub Actions runs quality/build matrices on Linux and Windows, disposable PostgreSQL 18 integration (`db:deploy`, `db:drift`, `db:check`, `studio:check`), `npm run security:audit`, full-history Gitleaks, Actionlint, and CodeQL.
 - **Dependency constraints:**
-  - Prisma ORM, CLI, and `@prisma/adapter-pg` stay aligned on the `7.10.x` stable line (`8.x` is currently release-candidate). A targeted `@prisma/config` override pins `effect` to `3.22.6` to address `GHSA-7589-6fvf-x4pw`.
+  - Prisma ORM, CLI, and `@prisma/adapter-pg` stay aligned on the `7.10.x` stable line (`better-auth` declares `prisma ^5 || ^6 || ^7`, and `@prisma/client` / `@prisma/adapter-pg` have no `8.x` release yet; Dependabot ignores `prisma` major bumps). Targeted overrides pin `@prisma/config`'s `effect` to `3.22.6` (`GHSA-7589-6fvf-x4pw`) and `prisma`'s `mysql2` to `3.27.0` (`GHSA-f763-mv98-7rv9`). Unused optional peer `@react-email/render` was removed to drop the vulnerable `domutils` / `htmlparser2` / `html-to-text` chain.
   - TypeScript stays on `6.0.x` (`<6.1.0`) and ESLint stays on `9.x` while `eslint-config-next` plugins declare those peer bounds.
   - `@types/node` tracks the Node `24.x` LTS line matching `.nvmrc`.
 

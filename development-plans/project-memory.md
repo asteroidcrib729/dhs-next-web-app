@@ -1,6 +1,6 @@
 # Project memory and working instructions
 
-Last updated: December 16, 2026 (Asia/Karachi).
+Last updated: December 29, 2026 (Asia/Karachi).
 
 ## Required working practices
 
@@ -248,3 +248,9 @@ Last updated: December 16, 2026 (Asia/Karachi).
 - Updated SHA-pinned GitHub Actions across `.github/workflows/code-quality.yml`, `.github/workflows/codeql.yml`, and `.github/workflows/security.yml` (`actions/setup-node` `v7.2.0` and `github/codeql-action` `v4` at commit `536ab0cf61cdc964bbc218ac93b5274e7c297b2c`).
 - Overhauled `README.md` (~5.1 KB) to lead with the live demo URL (`https://digitalhorizonsystems.vercel.app`), `main` CI badges, Home and Editorial Studio screenshots (`development-plans/screenshots/home-hero.png`, `development-plans/screenshots/editorial-studio.png`), and a Mermaid data-flow diagram; extracted detailed runbooks into `development-plans/operations.md`; relocated `AGENTS.md` to `development-plans/project-memory.md` and ignored `AGENTS.md` in `.gitignore` and `.prettierignore`.
 - Standardized the repository default branch from `master` to `main`, closed superseded Dependabot PRs (`#2`, `#8`, `#9`, `#11`, `#13`), and verified hosted GitHub Actions and Vercel production deployment on `main`. (`portfolio-next-web-app` is a separate repository outside this workspace.)
+
+## Dependabot PR resolution, Vercel preview failure diagnosis, and Security CI fixes (December 29, 2026)
+
+- Diagnosed the December 28, 2026 Vercel preview deployment failure (`dpl_9B3SXrfqj4MGqiXYQa8zW6dHTGc2`, PR #16, `dependabot/npm_and_yarn/prisma-1d2920c692`): Dependabot bumped only `prisma` from `7.10.1` to `8.0.1` while `@prisma/client` and `@prisma/adapter-pg` remained on `7.10.1` (latest stable). Vercel failed during `npm install` with `ERESOLVE` against `better-auth`'s `peerOptional prisma@"^5.0.0 || ^6.0.0 || ^7.0.0"`, and GitHub Actions failed on `postinstall` (`prisma generate` was removed in Prisma 8). Closed PR #16, deleted its branch, and added a `prisma` `version-update:semver-major` ignore rule in `.github/dependabot.yml`.
+- Merged PR #17 (`13c1a25`, bumping `better-auth@1.7.32`, `lucide-react@1.96.0`, `resend@6.51.2`, and `rimraf@6.1.6`) and deleted its stale branch. Its only failing check was `Dependency security` due to two pre-existing advisories on `main`: `domutils <=4.0.2` (high DoS chain via unused optional peer `@react-email/render`) and `mysql2 <=3.24.6` (high, `GHSA-f763-mv98-7rv9`, pinned by `prisma@7.10.1`).
+- Removed unused `@react-email/render` (zero imports in `src/`, `scripts/`, or `tests/`) and added a targeted `overrides` entry (`"prisma": { "mysql2": "3.27.0" }`) in `package.json` alongside `"@prisma/config": { "effect": "3.22.6" }`. Both `npm run security:audit` and full `npm audit` pass with 0 vulnerabilities.

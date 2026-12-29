@@ -31,6 +31,9 @@ updates:
       # Current typescript-eslint supports TypeScript <6.1; review upgrades manually.
       - dependency-name: typescript
         versions: [">=6.1.0"]
+      # Stay on Prisma 7 until @prisma/client, @prisma/adapter-pg, and better-auth support Prisma 8.
+      - dependency-name: prisma
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
